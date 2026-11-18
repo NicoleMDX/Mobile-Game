@@ -10,6 +10,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpforce = 5f;
     [SerializeField] private float gravity = -10f;
 
+    [SerializeField] private float LookSensitivity = 0.2f;
+    [SerializeField] private float LookAngleLimit = 90.0f;
+
     private Camera mainCamera;
     private CharacterController characterController;
 
@@ -22,6 +25,7 @@ public class PlayerController : MonoBehaviour
     private float currentMoveSpeed = 5.0f;
     private Vector3 moveDirection = Vector3.zero;
     private float lookAngle = 0.0f;
+
     //private float walkSpeed;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -47,7 +51,7 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         Vector2 moveVector2 = moveInput.ReadValue<Vector2>();
-        Vector2 mouseDelta = new Vector2(Mouse.current.delta.x.ReadValue(), Mouse.current.delta.y.ReadValue());
+        Vector2 mouseDelta = Mouse.current.delta.ReadValue();
         //Debug.Log("Input vector " + moveVector2);
 
         if (characterController.isGrounded)
@@ -55,6 +59,7 @@ public class PlayerController : MonoBehaviour
 
         currentMoveSpeed = runInput.IsPressed() ? runningSpeed : walkSpeed;
         HandleMovement(moveVector2);
+        HandleLooking(mouseDelta);
 
     }
 
@@ -78,16 +83,20 @@ public class PlayerController : MonoBehaviour
 
         //Debug.Log("Move vector " + moveDirection);
         characterController.Move(moveDirection * Time.deltaTime);
+
     }
-    private void Jumped(InputAction.CallbackContext context)
+    private void Jumped(InputAction.CallbackContext _)
     {
         jumped = true;
     }
     private void HandleLooking(Vector2 mouseDelta)
     {
-        lookAngle += mouseDelta.x;
-        transform.localRotation = Quaternion.Euler(0, lookAngle, 0);
-        mainCamera.transform.localRotation = Quaternion.Euler(-mouseDelta.y, 0, 0);
+      lookAngle += -mouseDelta.y * LookSensitivity;
+        lookAngle = Mathf.Clamp(lookAngle, -LookAngleLimit, LookAngleLimit);
+
+        mainCamera.transform.localRotation = Quaternion.Euler(lookAngle, 0, 0);
+        transform.rotation *= Quaternion.Euler(0, mouseDelta.x * LookSensitivity, 0);
+      
     }
     
 

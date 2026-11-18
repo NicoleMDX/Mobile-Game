@@ -6910,7 +6910,7 @@ Transform:
   m_GameObject: {fileID: 174723584}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -1, z: -0, w: 0.0000029504295}
-  m_LocalPosition: {x: -0.65, y: 2.4, z: -284.7}
+  m_LocalPosition: {x: -3.37, y: 2.4, z: -115.52}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6954,10 +6954,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00c50b8f07344934ab9dc83bac77d804, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  walkSpeed: -8
+  walkSpeed: 8
   runningSpeed: 9
   jumpforce: 5
   gravity: -20
+  LookSensitivity: 0.2
+  LookAngleLimit: 90
 --- !u!1 &185771538
 GameObject:
   m_ObjectHideFlags: 0
