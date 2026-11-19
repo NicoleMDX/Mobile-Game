@@ -18,13 +18,12 @@ public class PlayerController : MonoBehaviour
 
     private InputAction moveInput;
     private InputAction runInput;
-
     private InputAction jumpInput;
-    private bool jumped = false;
 
     private float currentMoveSpeed = 5.0f;
     private Vector3 moveDirection = Vector3.zero;
     private float lookAngle = 0.0f;
+    private bool jumped = false;
 
     //private float walkSpeed;
 
@@ -36,14 +35,14 @@ public class PlayerController : MonoBehaviour
 
         moveInput = InputSystem.actions.FindAction("Move");
         runInput = InputSystem.actions.FindAction("Run");
-
         jumpInput = InputSystem.actions.FindAction("Jump");
-        jumpInput.started += Jumped;
-
-        Cursor.lockState = CursorLockMode.Locked;
+        
+          Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
         currentMoveSpeed = walkSpeed;
+
+        jumpInput.started += Jumped;
 
     }
 
@@ -58,6 +57,7 @@ public class PlayerController : MonoBehaviour
             jumped = false;
 
         currentMoveSpeed = runInput.IsPressed() ? runningSpeed : walkSpeed;
+       
         HandleMovement(moveVector2);
         HandleLooking(mouseDelta);
 
@@ -85,21 +85,20 @@ public class PlayerController : MonoBehaviour
         characterController.Move(moveDirection * Time.deltaTime);
 
     }
-    private void Jumped(InputAction.CallbackContext _)
-    {
-        jumped = true;
-    }
     private void HandleLooking(Vector2 mouseDelta)
+    
     {
       lookAngle += -mouseDelta.y * LookSensitivity;
         lookAngle = Mathf.Clamp(lookAngle, -LookAngleLimit, LookAngleLimit);
 
         mainCamera.transform.localRotation = Quaternion.Euler(lookAngle, 0, 0);
         transform.rotation *= Quaternion.Euler(0, mouseDelta.x * LookSensitivity, 0);
-      
     }
-    
 
+    private void Jumped(InputAction.CallbackContext _)
+    {
+       jumped = true;
+    }
 
 }
 
